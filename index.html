@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://examinationresultt.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=fa66fcad-1136-4dfb-ac47-babfc0b92f42
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIT iNxt | My Courses Result</title>
+    <link rel="stylesheet" href="./DIT iNxt _ My Courses Result_files/all.min.css">
+    <link href="./DIT iNxt _ My Courses Result_files/css2" rel="stylesheet">
+    
+    <style>
+        /* UPDATED COLOR SCHEME */
+        :root {
+            --sidebar-bg: #1c3664; /* DIT Dark Blue */
+            --sidebar-contrast: rgba(255,255,255,0.08);
+            --primary: #007bff; /* Primary Bright Blue */
+            --accent: #0056b3; /* Darker Primary Blue */
+            --muted: #6b7280;
+            --card-bg: #ffffff;
+            --panel-bg: #f4f7f6;
+            --glass: rgba(255,255,255,0.12);
+            --success: #28a745;
+            --danger: #dc3545;
+            --text: #0f1724;
+            --border-color: #e5e7eb;
+            --dark-text: #0f172a;
+            --table-header-bg: #e9ecef;
+            --primary-blue: var(--primary);
+        }
+
+        /* Reset & base */
+        * { box-sizing: border-box; }
+        html,body { 
+            height:100%; 
+            margin:0; 
+            font-family: "Inter", system-ui, -apple-system, sans-serif; 
+            color:var(--text); 
+            background: var(--panel-bg);
+            -webkit-font-smoothing:antialiased; 
+            -moz-osx-font-smoothing:grayscale; 
+        }
+        a { color:inherit; text-decoration:none; }
+
+        /* App grid */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            grid-template-rows: 72px 1fr;
+            min-height:100vh;
+        }
+
+        /* Topbar */
+        header.topbar {
+            grid-column: 1 / -1;
+            background: linear-gradient(90deg,var(--sidebar-bg), #284478);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 18px;
+            color:#fff;
+            box-shadow: 0 6px 18px rgba(11,37,45,0.16);
+            position:sticky;
+            top:0;
+            z-index:40;
+        }
+        .top-left { display:flex; align-items:center; gap:12px; }
+        .hamburger {
+            width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+            background: rgba(255,255,255,0.06);
+            transition: all .18s;
+        }
+        .hamburger:hover { transform:translateY(-2px); background: rgba(255,255,255,0.09); }
+        .brand { display:flex; align-items:center; gap:10px; margin-left:6px; }
+        .brand .logo {
+            width:48px; height:36px; border-radius:6px; background:#fff; color:var(--sidebar-bg);
+            display:flex; align-items:center; justify-content:center; font-weight:800;
+            box-shadow:0 2px 8px rgba(2,6,23,0.12);
+        }
+        .brand .title { font-weight:700; font-size:18px; letter-spacing:0.2px; }
+        .welcome { margin-left:14px; font-weight:600; color:rgba(255,255,255,0.92); font-size:14px; }
+        .welcome .email { color:#ffd24a; font-weight:800; }
+
+        .top-actions { display:flex; align-items:center; gap:8px; }
+        .logout { background: var(--danger); padding:8px 12px; border-radius:8px; color:#fff; border:none; cursor:pointer; font-weight:700; }
+
+        /* Sidebar */
+        nav.sidebar {
+            background: linear-gradient(180deg,var(--sidebar-bg), #1a335c);
+            padding:18px; color:#fff; overflow:auto; border-right:1px solid rgba(255,255,255,0.02);
+        }
+        .search { margin-bottom:12px; }
+        .search input {
+            width:100%; padding:10px 12px; border-radius:10px; border:none; outline:none;
+            background: rgba(255,255,255,0.06); color:#fff; font-weight:600;
+        }
+        .menu { margin-top:6px; display:flex; flex-direction:column; gap:8px; }
+        .menu .item {
+            display:flex; gap:12px; align-items:center; padding:11px 12px; border-radius:8px; cursor:pointer;
+            transition:all .14s; font-weight:700; color:#fff; font-size:14px;
+        }
+        .menu .item:hover { transform:translateX(6px); background: var(--sidebar-contrast); }
+        .menu .item.active { background: var(--primary); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02); }
+
+        /* Content */
+        main.content { padding:20px; overflow:auto; }
+        
+        .result-container {
+            width: 100%; margin: 0; background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 20px; color: var(--dark-text); }
+
+        /* Student Info Box */
+        .student-info {
+            border: 1px solid var(--border-color); padding: 15px; margin-bottom: 30px; background-color: #f9f9f9; font-size: 0.95rem; line-height: 1.6; width: 600px;
+        }
+        .student-info p { margin: 0; display: flex; }
+        .student-info strong { width: 150px; font-weight: 400; color: #6c757d; }
+        .student-info span { font-weight: 600; color: var(--dark-text); }
+
+        .table-search { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 15px; padding: 5px 0; }
+        .search-input-table { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 4px 0 0 4px; font-size: 0.9rem; width: 180px; outline: none; }
+        .btn-search-table {
+            padding: 6px 12px; background-color: var(--primary); color: white; border: 1px solid var(--primary); border-radius: 0 4px 4px 0; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: background-color 0.2s;
+        }
+        .btn-search-table:hover { background-color: var(--accent); border-color: var(--accent); }
+
+        /* ACCORDION & SLIDER PHYSICS (CSS GRID DRIVEN) */
+        .semester-accordion {
+            margin-bottom: 20px; border: 2px solid var(--sidebar-bg); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .semester-header {
+            background: linear-gradient(90deg, var(--sidebar-bg), #284478); color: white; padding: 18px 20px; font-size: 1.2rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;
+        }
+        .semester-header .sem-arrow { transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1); font-size: 1rem; }
+        .semester-header.active .sem-arrow { transform: rotate(180deg); }
+
+        .semester-body-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            background-color: #fcfdfe;
+        }
+        .semester-body-wrapper.show {
+            grid-template-rows: 1fr;
+        }
+        .semester-body {
+            overflow: hidden;
+            padding: 0 20px;
+            transition: padding 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .semester-body-wrapper.show .semester-body {
+            padding: 20px;
+        }
+
+        /* Year-level sliders wrapping semesters */
+        .year-accordion { border-color: var(--primary); margin-bottom: 24px; }
+        .year-header { background: linear-gradient(90deg, var(--primary), var(--sidebar-bg)); font-size: 1.35rem; padding: 20px 22px; }
+        .year-body-wrapper { background-color: #f4f6fa; }
+        .year-body-wrapper.show > .year-body { padding: 20px 20px 0; }
+        .year-body .semester-accordion:last-child { margin-bottom: 20px; }
+
+        /* Course Dropdown Styles */
+        .course-dropdown { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+        .course-header {
+            background-color: var(--table-header-bg); padding: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #333; transition: background-color 0.2s; user-select: none;
+        }
+        .course-header:hover { background-color: #e0e0e0; }
+        .course-header.active { background-color: #d1d9e2; }
+        .course-header .arrow { transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1); }
+        .course-header.active .arrow { transform: rotate(180deg); }
+
+        .course-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            background-color: #fafafa;
+        }
+        .course-content-wrapper.show {
+            grid-template-rows: 1fr;
+        }
+        .course-content { overflow: hidden; }
+        .course-content-inner { 
+            padding: 15px; 
+            border-top: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .course-content-wrapper.show .course-content-inner {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.05s;
+        }
+
+        .course-detail { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 5px 0; border-bottom: 1px dotted #e0e0e0; }
+        .course-detail:last-child { margin-bottom: 0; border-bottom: none; }
+        .detail-label { font-weight: 600; color: #555; flex-basis: 40%; }
+        .detail-value { color: #333; text-align: right; flex-basis: 60%; }
+        .course-actions { margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end; }
+
+        .link-scheme, .link-marks {
+            color: var(--primary-blue); font-weight: 600; padding: 5px 10px; border: 1px solid var(--primary-blue); border-radius: 4px; transition: all 0.2s; font-size: 0.9rem; cursor: pointer;
+        }
+        .link-scheme:hover, .link-marks:hover { background-color: var(--primary-blue); color: white; box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3); }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+        .modal-container {
+            background-color: #ffffff; width: 90%; max-width: 650px;
+            border-radius: 12px; padding: 30px; position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: scale(0.92) translateY(10px); 
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .modal-overlay.open .modal-container { transform: scale(1) translateY(0); }
+
+        .modal-close-btn {
+            position: absolute; top: -15px; right: -15px;
+            width: 34px; height: 34px; background-color: #e75b3b; color: #ffffff;
+            border: 2px solid #ffffff; border-radius: 50%;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25); 
+            transition: transform 0.2s ease, background-color 0.2s;
+        }
+        .modal-close-btn:hover { transform: scale(1.15) rotate(90deg); background-color: #dc3545; }
+
+        .modal-course-title {
+            color: #1c3664; font-size: 1.05rem; font-weight: 700;
+            margin-bottom: 20px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;
+        }
+        .modal-course-title span { color: #dc3545; }
+
+        .marks-table-wrapper {
+            border: 2px solid #112d24; border-radius: 4px; padding: 15px; background-color: #ffffff;
+        }
+        .marks-table-title {
+            text-align: center; color: #213d5a; font-size: 1.5rem; font-weight: 700; margin-bottom: 15px;
+        }
+
+        .marks-popup-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .marks-popup-table th, .marks-popup-table td { border: 1px solid #7cc2f7; padding: 8px 12px; text-align: left; }
+        .marks-popup-table th { background-color: #ffffff; color: #000000; font-weight: 700; }
+        .marks-popup-table td.highlight-red { color: #ff3b30; font-weight: 600; }
+
+        /* Responsive */
+        @media (max-width:720px) {
+            .app { grid-template-columns: 1fr; grid-template-rows: 72px auto 1fr; }
+            nav.sidebar { grid-row:3; order:3; display:flex; overflow:auto; flex-direction:row; gap:8px; padding:12px; }
+            nav.sidebar .menu { flex-direction:row; } main.content { grid-row:2; } .student-info { width: 100%; }
+            .modal-container { padding: 20px; width: 95%; }
+            .modal-close-btn { top: -10px; right: -10px; }
+        }
+    </style>
+<style type="text/css" id="mytempCss">._8mqQwQ { display: none; } ._1TWLMK.icF5zO { opacity: 0.01; }</style></head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="top-left">
+                <div class="hamburger" id="hamb">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+                </div>
+                <div class="brand"><div class="logo">DIT</div><div class="title">iNxt</div></div>
+                <div class="welcome">Welcome, <span class="email">1000029377@dituniversity.edu.in</span></div>
+            </div>
+            <div class="top-actions"><button class="logout" id="logoutBtn">Logout</button></div>
+        </header>
+
+        <nav class="sidebar" id="sidebar">
+            <div class="search"><input id="menuSearch" placeholder="Search menu here..."></div>
+            <div class="menu" id="menuList">
+                <div class="item" data-name="Academics">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7l9 5 9-5-9-5z" fill="#fff" opacity="0.95"></path></svg>
+                    <span class="label">Academics</span>
+                </div>
+                <div class="item active" data-name="Examination">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" fill="#fff" opacity="0.95"></rect></svg>
+                    <span class="label">Examination</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="content">
+            <div class="result-container">
+                <h1>My Courses Result</h1>
+
+                <div class="student-info">
+                    <p><strong>ERP ID</strong> : <span>1000029377</span></p>
+                    <p><strong>Student Name</strong> : <span>Himanshu</span></p>
+                    <p><strong>Program Name</strong> : <span>Bachelor of Technology in Robotics &amp; Artificial Intelligence</span></p>
+                </div>
+                
+                <div class="table-search">
+                    <input type="text" class="search-input-table" id="courseSearchInput" placeholder="Search course name...">
+                    <button class="btn-search-table" onclick="filterCourses()">Search</button>
+                </div>
+
+                <div class="courses-container">
+                    
+                    <div class="semester-accordion year-accordion">
+                        <div class="semester-header year-header" onclick="toggleSemester(this)">
+                            <span>1st Year</span>
+                            <span class="sem-arrow">▼</span>
+                        </div>
+                        <div class="semester-body-wrapper year-body-wrapper">
+                            <div class="semester-body year-body">
+
+                    <div class="semester-accordion">
+                        <div class="semester-header active" onclick="toggleSemester(this)">
+                            <span>Semester 1st</span>
+                            <span class="sem-arrow">▼</span>
+                        </div>
+                        <div class="semester-body-wrapper show">
+                            <div class="semester-body">
+                                
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Programming for Problem Solving</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">CSIN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Prabhjot Kaur</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="https://examinationresultt.netlify.app/#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('CSIN101', 'Programming for Problem Solving', 25, 25, 25, 25, 20, 20, 20, 20, 15, 15, 14, 14, 50, 40, 42, 33.6)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Professional Communication</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">ENQN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Ability Enhancement</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Privika Kumari</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="https://examinationresultt.netlify.app/#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('ENQN101', 'Professional Communication', 25, 25, 22, 22, 20, 20, 18, 18, 15, 15, 13, 13, 50, 40, 38, 30.4)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Mathematics I</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MAN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Core Maths</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Fateh Singh</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="https://examinationresultt.netlify.app/#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MAN101', 'Engineering Mathematics I', 25, 25, 20, 20, 20, 20, 15, 15, 15, 15, 12, 12, 50, 40, 35, 28)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Graphics</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Anil Kumar Patil</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MEN101', 'Engineering Graphics', 25, 25, 24, 24, 20, 20, 19, 19, 15, 15, 14, 14, 50, 40, 45, 36)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Workshop Practices</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">5</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN102</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Skill Enhancement</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Nitin Kumar Gupta</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MEN102', 'Engineering Workshop Practices', 25, 25, 25, 25, 20, 20, 20, 20, 15, 15, 15, 15, 50, 40, 48, 38.4)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Physics</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">6</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">PYN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Science Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">5</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Natasha Awasthi</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">8/8/2025 11:29:53 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('PYN101', 'Engineering Physics', 25, 25, 21, 21, 20, 20, 17, 17, 15, 15, 12, 12, 50, 40, 30, 24)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="semester-accordion">
+                        <div class="semester-header" onclick="toggleSemester(this)">
+                            <span>Semester 2nd</span>
+                            <span class="sem-arrow">▼</span>
+                        </div>
+                        <div class="semester-body-wrapper">
+                            <div class="semester-body">
+                                
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Environmental Science</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">CVC101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Science Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Jabrinder Singh</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:00:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('CVC101', 'Environmental Science', 25, 25, 25, 25, 20, 20, 20, 20, 15, 15, 14, 14, 50, 40, 22, 27.6)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Data Structure Algorithm</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">CSIN102</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Hemraj Saini</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:05:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('CSIN102', 'Data Structure Algorithm', 25, 25, 21, 21, 20, 20, 19, 19, 15, 15, 13, 13, 50, 40, 44, 35.2)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Chemistry</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">CHN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Science Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">5</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Suheel Kumar Porwal</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:10:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('CHN101', 'Engineering Chemistry', 25, 25, 23, 23, 20, 20, 17, 17, 15, 15, 14, 14, 50, 40, 41, 32.8)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Indian English Literature</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">ENG286</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Humanities Elective</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Yogesh Kumar</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('HMN101', 'Indian English Literature', 25, 25, 24, 24, 20, 20, 18, 18, 15, 15, 15, 15, 50, 40, 46, 36.8)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Mathematics 2</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">5</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MAN102</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Core Maths</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Dr. Fateh Singh</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:20:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MAN102', 'Engineering Mathematics 2', 25, 25, 19, 19, 20, 20, 16, 16, 15, 15, 12, 12, 50, 40, 32, 32)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Electrical and Electronics Practices</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">6</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2025-2026</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">EVEN</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">EEN101</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Ankit Uniyal</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">15/1/2026 10:25:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('EEN101', 'Electrical and Electronics Practices', 25, 25, 22, 22, 20, 20, 20, 20, 15, 15, 14, 14, 50, 40, 40, 32)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="semester-accordion year-accordion">
+                        <div class="semester-header year-header" onclick="toggleSemester(this)">
+                            <span>2nd Year</span>
+                            <span class="sem-arrow">▼</span>
+                        </div>
+                        <div class="semester-body-wrapper year-body-wrapper">
+                            <div class="semester-body year-body">
+
+                    <div class="semester-accordion">
+                        <div class="semester-header" onclick="toggleSemester(this)">
+                            <span>Semester 3rd</span>
+                            <span class="sem-arrow">▼</span>
+                        </div>
+                        <div class="semester-body-wrapper">
+                            <div class="semester-body">
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Probability and Statistics</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">1</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MAN202</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Core Maths</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Dr. Fateh Singh</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MAN201', 'Engineering Mathematics 1', 25, 25, 21, 21, 20, 20, 17, 17, 15, 15, 13, 13, 50, 40, 42, 33)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Machine Drawing and Solid Modeling</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">2</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN204</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Science Foundation</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Natasha Awasthi</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('PYN201', 'Engineering Physics', 25, 25, 20, 20, 20, 20, 18, 18, 15, 15, 12, 12, 50, 40, 44, 35.2)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Theory of Machines</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN201</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Core</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Anil Kumar Patil</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MEN201', 'Theory of Machines', 25, 25, 22, 22, 20, 20, 18, 18, 15, 15, 14, 14, 50, 40, 43, 35.4)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Engineering Mechanics</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN202</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Core</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Nitin Kumar Gupta</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MEN202', 'Engineering Mechanics', 25, 25, 23, 23, 20, 20, 19, 19, 15, 15, 13, 13, 50, 40, 43, 35)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Material Science</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">5</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">MEN203</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Engineering Core</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Suheel Kumar Porwal</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('MEN203', 'Material Science', 25, 25, 20, 20, 20, 20, 17, 17, 15, 15, 13, 13, 50, 40, 45, 37)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="course-dropdown">
+                                    <div class="course-header" onclick="toggleDropdown(this)">
+                                        <span>Robotics Fundamentals</span><span class="arrow">▼</span>
+                                    </div>
+                                    <div class="course-content-wrapper">
+                                        <div class="course-content">
+                                            <div class="course-content-inner">
+                                                <div class="course-detail"><span class="detail-label">S.No.:</span><span class="detail-value">6</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Year:</span><span class="detail-value">2026-2027</span></div>
+                                                <div class="course-detail"><span class="detail-label">Academic Session:</span><span class="detail-value">ODD</span></div>
+                                                <div class="course-detail"><span class="detail-label">Semester:</span><span class="detail-value">3</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Code:</span><span class="detail-value">RAN201</span></div>
+                                                <div class="course-detail"><span class="detail-label">Bucket Name:</span><span class="detail-value">Program Core</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Credits:</span><span class="detail-value">4</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Coordinator:</span><span class="detail-value">Hemraj Saini</span></div>
+                                                <div class="course-detail"><span class="detail-label">Registered Date:</span><span class="detail-value">7/8/2026 10:15:00 AM</span></div>
+                                                <div class="course-detail"><span class="detail-label">Course Status:</span><span class="detail-value">Enrolled</span></div>
+                                                <div class="course-actions">
+                                                    <a href="#" class="link-scheme">VIEW SCHEME</a>
+                                                    <span onclick="openMarksModal('RAN201', 'Robotics Fundamentals', 25, 25, 24, 24, 20, 20, 19, 19, 15, 15, 14, 14, 50, 40, 46, 37.4)" class="link-marks">VIEW MARKS</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="marksModalOverlay" onclick="closeMarksModalOutside(event)">
+        <div class="modal-container">
+            <button class="modal-close-btn" onclick="closeMarksModal()">X</button>
+            <div class="modal-course-title" id="modalCourseTitleHeader">Course Code : CVC101 - Environmental Science</div>
+            
+            <div class="marks-table-wrapper">
+                <div class="marks-table-title">Assessment &amp; Marks</div>
+                <table class="marks-popup-table">
+                    <thead>
+                        <tr>
+                            <th>Component Name</th>
+                            <th>Conducted Marks</th>
+                            <th>Weightage</th>
+                            <th>Obtained Marks</th>
+                            <th>Weighted Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CSS-Grid dynamic toggles
+        function toggleSemester(header) {
+            const wrapper = header.nextElementSibling;
+            header.classList.toggle('active');
+            wrapper.classList.toggle('show');
+        }
+
+        function toggleDropdown(header) {
+            const wrapper = header.nextElementSibling;
+            const parentBody = header.closest('.semester-body');
+            
+            if (parentBody) {
+                parentBody.querySelectorAll('.course-header').forEach(h => {
+                    if (h !== header && h.classList.contains('active')) {
+                        h.classList.remove('active');
+                        h.nextElementSibling.classList.remove('show');
+                    }
+                });
+            }
+            
+            header.classList.toggle('active');
+            wrapper.classList.toggle('show');
+        }
+
+        // Modal Logic
+        function openMarksModal(code, name, qC, qW, qO, qWM, aC, aW, aO, aWM, pC, pW, pO, pWM, eC, eW, eO, eWM) {
+            const overlay = document.getElementById('marksModalOverlay');
+            const titleHeader = document.getElementById('modalCourseTitleHeader');
+            const tableBody = document.getElementById('modalTableBody');
+            
+            titleHeader.innerHTML = `Course Code : <span>${code} - ${name}</span>`;
+            tableBody.innerHTML = `
+                <tr><td>Quiz</td><td>${qC}</td><td class="highlight-red">${qW}</td><td>${qO}</td><td class="highlight-red">${qWM}</td></tr>
+                <tr><td>Assignment</td><td>${aC}</td><td class="highlight-red">${aW}</td><td>${aO}</td><td class="highlight-red">${aWM}</td></tr>
+                <tr><td>Presentation</td><td>${pC}</td><td class="highlight-red">${pW}</td><td>${pO}</td><td class="highlight-red">${pWM}</td></tr>
+                <tr><td>End Term</td><td>${eC}</td><td class="highlight-red">${eW}</td><td>${eO}</td><td class="highlight-red">${eWM}</td></tr>
+            `;
+            overlay.classList.add('open');
+        }
+
+        function closeMarksModal() {
+            document.getElementById('marksModalOverlay').classList.remove('open');
+        }
+
+        function closeMarksModalOutside(event) {
+            if (event.target.id === 'marksModalOverlay') closeMarksModal();
+        }
+
+        // Live Filtering
+        const courseSearchInput = document.getElementById('courseSearchInput');
+        const courseDropdowns = document.querySelectorAll('.course-dropdown');
+
+        function filterCourses() {
+            const query = courseSearchInput.value.trim().toLowerCase();
+            const accordions = document.querySelectorAll('.semester-accordion');
+            
+            courseDropdowns.forEach(dropdown => {
+                const courseName = dropdown.querySelector('.course-header span').textContent.toLowerCase();
+                dropdown.querySelector('.course-header').classList.remove('active');
+                dropdown.querySelector('.course-content-wrapper').classList.remove('show');
+
+                if (courseName.includes(query)) {
+                    dropdown.style.display = 'block';
+                } else {
+                    dropdown.style.display = 'none';
+                }
+            });
+
+            if(query !== "") {
+                accordions.forEach(acc => {
+                    const visibleCourses = acc.querySelectorAll('.course-dropdown[style="display: block;"]').length;
+                    const header = acc.querySelector('.semester-header');
+                    const wrapper = acc.querySelector('.semester-body-wrapper');
+                    if(visibleCourses > 0) {
+                        header.classList.add('active');
+                        wrapper.classList.add('show');
+                    }
+                });
+            }
+        }
+        courseSearchInput.addEventListener('input', filterCourses);
+
+        // Sidebar Navigation
+        const menuItems = document.querySelectorAll('.menu .item');
+        const hamb = document.getElementById('hamb');
+        const sidebar = document.getElementById('sidebar');
+        
+        hamb.addEventListener('click', function(){
+            if (window.innerWidth <= 720) {
+                sidebar.style.display = (sidebar.style.display === 'flex') ? 'none' : 'flex';
+                return;
+            }
+            if(sidebar.style.width === '84px') {
+                sidebar.style.width = '260px';
+                sidebar.querySelectorAll('.label').forEach(s=>s.style.display='');
+                menuItems.forEach(i=>i.style.justifyContent='flex-start');
+            } else {
+                sidebar.style.width = '84px';
+                sidebar.querySelectorAll('.label').forEach(s=>s.style.display='none');
+                menuItems.forEach(i=>i.style.justifyContent='center');
+            }
+        });
+
+        menuItems.forEach(it=>{
+            it.addEventListener('click', function(){
+                const name = this.getAttribute('data-name');
+                menuItems.forEach(x=>x.classList.remove('active'));
+                this.classList.add('active');
+                if (name === 'Examination') window.location.href = 'https://examinationresultt.netlify.app/#';
+                if (name === 'Academics') window.location.href = 'https://ditnexus.github.io/Home/';
+            });
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function(){
+            if(confirm('Do you want to logout?')) window.location.href = 'https://ditnexuslogin.netlify.app';
+        });
+    </script>
+
+</body></html>
